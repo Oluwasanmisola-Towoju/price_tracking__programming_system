@@ -15,13 +15,13 @@ def get_new_access_token():
         "grant_type": "refresh_token"
     }
 
-    print("🔄 Requesting access token...")
+    print("Requesting access token...")
 
     response = requests.post(url, params=params)
 
     print("Token refresh response:", response.status_code)
     if response.status_code != 200:
-        print("❌ Failed to refresh token:", response.text)
+        print("Failed to refresh token:", response.text)
         raise Exception("Failed to refresh access token")
     else:
         print(response.json())

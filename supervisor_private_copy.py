@@ -1,8 +1,8 @@
-"""
-Generates a detailed PowerPoint report for supervisors, 
-focusing on product price changes and critical anomalies.
-This report is intended only for internal review and decision-making.
-"""
+
+#Generates a detailed PowerPoint report for supervisors, 
+#focusing on product price changes and critical anomalies.
+#This report is intended only for internal review and decision-making.
+
 from pptx import Presentation
 from pptx.util import Inches, Pt
 import json
@@ -21,6 +21,7 @@ def create_pptx():
     for paragraph in summary_slide.shapes.title.text_frame.paragraphs:
         for run in paragraph.runs:
             run.font.name = "Segoe Print"
+            run.font.size = Pt(30)
 
     total_changes = len(data)
     anomalies = [item for item in data if abs(item['percent_change']) > threshold]
@@ -35,6 +36,9 @@ def create_pptx():
     for paragraph in tf.paragraphs:
         for run in paragraph.runs:
             run.font.name = "Segoe Print"
+            run.font.size = Pt(13)
+
+
 
     
     detail_slide = prs.slides.add_slide(prs.slide_layouts[5])
@@ -42,6 +46,7 @@ def create_pptx():
     for paragraph in detail_slide.shapes.title.text_frame.paragraphs:
         for run in paragraph.runs:
             run.font.name = "Segoe Print"
+            run.font.size = Pt(28)
 
     sorted_changes = sorted(data, key=lambda x: abs(x['percent_change']), reverse=True)[:5]
     text = ""
@@ -57,6 +62,7 @@ def create_pptx():
     for paragraph in tf.paragraphs:
         for run in paragraph.runs:
             run.font.name = "Segoe Print"
+            run.font.size = Pt(13)
 
     
     anomaly_slide = prs.slides.add_slide(prs.slide_layouts[5])
@@ -64,6 +70,7 @@ def create_pptx():
     for paragraph in anomaly_slide.shapes.title.text_frame.paragraphs:
         for run in paragraph.runs:
             run.font.name = "Segoe Print"
+            run.font.size = Pt(28)
 
     if anomalies:
         text = ""
@@ -81,6 +88,7 @@ def create_pptx():
     for paragraph in tf.paragraphs:
         for run in paragraph.runs:
             run.font.name = "Segoe Print"
+            run.font.size = Pt(13)
 
     prs.save("supervisor_price_dashboard.pptx")
     os.startfile("supervisor_price_dashboard.pptx")

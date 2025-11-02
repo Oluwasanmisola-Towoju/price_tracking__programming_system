@@ -1,7 +1,7 @@
 # iterates through the product data, extracting relevant information such as product name, SKU, and rate.
+
 import json
-
-
+'''
 def extract_important_data():
     with open("products.json", "r", encoding="utf-8") as file:
         raw_data = json.load(file)
@@ -23,6 +23,7 @@ def extract_important_data():
     print("📁 Saved to products_old.json")
 
 
-# Optionally, allow running standalone
+
 if __name__ == "__main__":
     extract_important_data()
+    '''
