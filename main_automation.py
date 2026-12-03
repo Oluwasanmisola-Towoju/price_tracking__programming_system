@@ -8,30 +8,22 @@ import new_item_data
 
 def main():
     
-
     print("Fetching latest product data from Zoho Inventory API...\n")
     fetch_product_data.fetch_products()
-
-      
 
     print("Extracting product name, SKU and rate...\n")
     new_item_data.extract_new_data()
 
-   
-
     print("Detecting price changes, anomalies and saving reports...\n")
     changes_found = detect_price_change.detect_price_change()
-
-
+    
     print("Generating public Powerpoint price list...\n")
     generate_pptx_file.generate_pptx()
-
-  
-
+    
     print("Generating private PowerPoint dashboard for supervisor...\n")
     supervisor_private_copy.create_pptx()
 
-    print("Program completed successfully.")
+    print("Program ran and completed successfully.")
 
 if __name__ == "__main__":
     main()
