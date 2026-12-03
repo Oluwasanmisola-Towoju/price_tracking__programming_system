@@ -36,10 +36,7 @@ def create_pptx():
     for paragraph in tf.paragraphs:
         for run in paragraph.runs:
             run.font.name = "Segoe Print"
-            run.font.size = Pt(13)
-
-
-
+            run.font.size = Pt(15) #adjusted the font size
     
     detail_slide = prs.slides.add_slide(prs.slide_layouts[5])
     detail_slide.shapes.title.text = "Top 5 Biggest Price Changes"
